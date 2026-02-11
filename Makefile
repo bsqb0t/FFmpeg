@@ -1,5 +1,10 @@
 MAIN_MAKEFILE=1
+
 include ffbuild/config.mak
+
+ifeq ($(strip $(SRC_PATH)),)
+$(error ffbuild/config.mak is missing or incomplete. Please run ./configure before running make)
+endif
 
 vpath %.c    $(SRC_PATH)
 vpath %.cpp  $(SRC_PATH)
